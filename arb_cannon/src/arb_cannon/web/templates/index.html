@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARB CANNON v2.0 // HITL M&amp;A Decision Terminal</title>
+  <style>
+    :root {
+      --bg-canvas: #0B0F19;
+      --bg-card: #111827;
+      --bg-elevated: #0F172A;
+      --bg-input: #070B12;
+      --border-hairline: #1E293B;
+      --border-accent: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --emerald: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-text: #34D399;
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-text: #FBBF24;
+      --crimson: #EF4444;
+      --crimson-bg: rgba(239, 68, 68, 0.16);
+      --crimson-text: #FCA5A5;
+      --cyan: #38BDF8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes pulseWarning {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+        border-color: var(--crimson);
+      }
+      50% {
+        box-shadow: 0 0 20px 3px rgba(239, 68, 68, 0.78);
+        border-color: var(--crimson-text);
+      }
+    }
+
+    .flash-adverse-warning,
+    .flash-velocity-breaker {
+      animation: pulseWarning 1.4s infinite ease-in-out;
+      background: var(--crimson-bg);
+      border: 2px solid var(--crimson);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Command Bar */
+    .command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 10px 18px;
+    }
+
+    .command-bar-inner {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--emerald-text);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber-text);
+    }
+
+    .badge-crimson {
+      background: var(--crimson-bg);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: var(--crimson-text);
+    }
+
+    .badge-cyan {
+      background: var(--cyan-bg);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+
+    .badge-neutral {
+      background: var(--bg-elevated);
+      border-color: var(--border-accent);
+      color: var(--text-secondary);
+    }
+
+    /* Macro Strip */
+    .macro-strip {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 8px 18px;
+    }
+
+    .macro-strip-inner {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .macro-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .macro-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+    }
+
+    .macro-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .macro-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Global Alert */
+    #global-alert {
+      max-width: 1640px;
+      margin: 10px auto 0 auto;
+      padding: 10px 14px;
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson);
+      border-radius: 6px;
+      color: var(--crimson-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Tab Navigation */
+    .tab-nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 18px;
+    }
+
+    .tab-nav-inner {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 11px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    .tab-btn.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Main Layout */
+    main.workspace {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 16px 18px 40px 18px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.24fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1200px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: var(--emerald-text);
+    }
+
+    .btn-crimson {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--crimson);
+      color: var(--crimson-text);
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .btn-sm {
+      font-size: 11px;
+      padding: 4px 8px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      border-radius: 5px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 8px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .form-grid-2, .form-grid-3, .form-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .presets-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-accent);
+      color: var(--cyan);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+    }
+
+    /* Wire Feed */
+    #wire-feed-list {
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      background: var(--bg-input);
+    }
+
+    .wire-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .wire-item:last-child { border-bottom: none; }
+    .wire-item:hover { background: rgba(56, 189, 248, 0.08); }
+    .wire-item.selected {
+      background: rgba(56, 189, 248, 0.15);
+      border-left: 3px solid var(--cyan);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--bg-elevated);
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .matrix-grid { grid-template-columns: 1fr; }
+    }
+
+    .sub-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .sub-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin: 0 0 8px 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      margin: 4px 0 2px 0;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .ticket-pre {
+      background: var(--bg-input);
+      border: 1px solid var(--border-accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--emerald-text);
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    details > summary {
+      cursor: pointer;
+      color: var(--cyan);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 0;
+    }
+
+    .text-emerald { color: var(--emerald-text); }
+    .text-amber { color: var(--amber-text); }
+    .text-crimson { color: var(--crimson-text); }
+    .text-cyan { color: var(--cyan); }
+    .text-muted { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <!-- Top Command Bar -->
+  <header class="command-bar">
+    <div class="command-bar-inner">
+      <div class="brand-block">
+        <span class="brand-badge">ARB CANNON v2.0</span>
+        <div>
+          <div class="brand-title">MERGER-ARBITRAGE HITL DECISION TERMINAL</div>
+          <div class="brand-sub">LIVE SEC EDGAR FORENSICS &middot; 6-GATE ENGINE &middot; DEC 6 23/5 GUARD &middot; {{ settings.host }}:{{ settings.port }}</div>
+        </div>
+      </div>
+      <div class="header-pills">
+        <span id="badge-hitl" class="badge badge-emerald">HITL ONLY &mdash; ZERO AUTO-TRADE</span>
+        <span id="badge-goog-block" class="badge badge-crimson">GOOG/GOOGL HARD-BLOCKED</span>
+        <span id="live-et-clock" class="badge badge-cyan">--:--:-- ET | SESSION --</span>
+      </div>
+    </div>
+    <div id="global-alert" class="hidden" role="alert">
+      <div>
+        <strong id="global-alert-title" class="mono">ALERT</strong>:
+        <span id="global-alert-msg"></span>
+      </div>
+      <button id="btn-dismiss-alert" type="button" class="btn btn-sm">Dismiss</button>
+    </div>
+  </header>
+
+  <!-- IRA Sleeve & Macro Stress Circuit Breaker Strip -->
+  <section id="macro-bar" class="macro-strip">
+    <div class="macro-strip-inner">
+      <div class="macro-metrics">
+        <div class="macro-cell">
+          <span class="macro-label">IRA Sleeve</span>
+          <span id="hdr-ira-sleeve" class="macro-val">${{ "{:,.0f}".format(rules.ira_sleeve_usd) }} ($SGOV | 0% TLH)</span>
+        </div>
+        <span id="hdr-macro-regime" class="badge badge-emerald">NORMAL REGIME</span>
+        <div class="macro-cell">
+          <span class="macro-label">VIX</span>
+          <span id="hdr-vix" class="macro-val">--</span>
+        </div>
+        <div class="macro-cell">
+          <span class="macro-label">HY OAS</span>
+          <span id="hdr-hy-oas" class="macro-val">--%</span>
+        </div>
+        <div class="macro-cell">
+          <span class="macro-label">5d Chg</span>
+          <span id="hdr-hy-oas-chg" class="macro-val">-- bps</span>
+        </div>
+        <div class="macro-cell">
+          <span class="macro-label">C_max</span>
+          <span id="hdr-c-max" class="macro-val">${{ "{:,.0f}".format(rules.c_max_normal_usd) }}</span>
+        </div>
+        <div class="macro-cell">
+          <span class="macro-label">&Delta;d_stress</span>
+          <span id="hdr-delta-d-stress" class="macro-val">+0.00%</span>
+        </div>
+        <div class="macro-cell">
+          <span class="macro-label">DTB3 (r_f)</span>
+          <span id="hdr-dtb3" class="macro-val">--%</span>
+        </div>
+        <span id="hdr-macro-source" class="badge badge-neutral">SOURCE: --</span>
+      </div>
+      <button id="btn-refresh-macro" type="button" class="btn btn-sm">&#8635; Refresh Macro</button>
+    </div>
+  </section>
+
+  <!-- 3-Tab Navigation -->
+  <nav class="tab-nav" aria-label="Primary Workspace Tabs">
+    <div class="tab-nav-inner">
+      <button id="nav-tab-1" type="button" class="tab-btn active" data-tab="tab-1">
+        Tab 1 &mdash; Live Scoop Sniper &amp; SEC Forensic Calculator
+      </button>
+      <button id="nav-tab-2" type="button" class="tab-btn" data-tab="tab-2">
+        Tab 2 &mdash; Active Positions, Anti-Waterfall &amp; T_5/T_8 Exit Co-Pilot
+        <span id="nav-pos-count" class="badge badge-cyan">0</span>
+      </button>
+      <button id="nav-tab-3" type="button" class="tab-btn" data-tab="tab-3">
+        Tab 3 &mdash; Full-Denominator Audit &amp; Control Universe (Oct&ndash;Dec 2026)
+        <span id="nav-bt-count" class="badge badge-neutral">17</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <!-- TAB 1 -->
+    <section id="tab-1" class="tab-panel active">
+      <div class="split-grid">
+        <!-- Left Column: Wire Feed + Scoop Sniper -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Live RSS Wire Feed (PRNewswire &middot; SEC 8-K &middot; GlobeNewswire)</h2>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);">
+                  <input id="chk-wire-ma-only" type="checkbox" /> M&amp;A Only
+                </label>
+                <select id="sel-wire-filter" style="width:auto;">
+                  <option value="ALL">ALL ITEMS</option>
+                  <option value="MA_ONLY">M&amp;A RELEVANT</option>
+                  <option value="WITH_TICKER">WITH TICKER</option>
+                </select>
+                <button id="btn-poll-wire" type="button" class="btn btn-sm">&#8635; Poll RSS</button>
+              </div>
+            </div>
+            <div id="wire-feed-statuses" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>
+            <div id="wire-feed-list">
+              <div style="padding:12px;color:var(--text-muted);">Loading wire feed...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Scoop Paste / URL / JSON Sniper &amp; Overrides</h2>
+              <span class="badge badge-neutral">ZERO AUTO-TRADE</span>
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <label class="field-label">Quick Control Archetype Presets (Zero GOOG/GOOGL)</label>
+              <div id="sniper-presets" class="presets-strip">
+                <button type="button" class="preset-btn" data-preset="PTC">PTC (+20% Collar 2C)</button>
+                <button type="button" class="preset-btn" data-preset="BMBL">BMBL (EV-vs-EqV)</button>
+                <button type="button" class="preset-btn" data-preset="GPN">GPN ($4.28B Float)</button>
+                <button type="button" class="preset-btn" data-preset="QGEN">QGEN (EUR FX Lag)</button>
+                <button type="button" class="preset-btn" data-preset="INSM">INSM (Track 2B)</button>
+                <button type="button" class="preset-btn" data-preset="SGRY">SGRY (Dec 6 23/5 SIP)</button>
+                <button type="button" class="preset-btn" data-preset="ASH">ASH (L1 &lt; Low Skip)</button>
+                <button type="button" class="preset-btn" data-preset="RYTM">RYTM (Betaville Block)</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="inp-ticker">Target Ticker</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="inp-ticker" type="text" placeholder="e.g. BMBL" />
+                  <button id="btn-fetch-forensics" type="button" class="btn btn-sm" style="white-space:nowrap;">Fetch SEC 10-Q/10-K</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="inp-source-outlet">Source Outlet (Gate 1)</label>
+                <select id="inp-source-outlet">
+                  <option value="">AUTO DETECT</option>
+                  <option value="WSJ">WSJ</option>
+                  <option value="BLOOMBERG">BLOOMBERG</option>
+                  <option value="REUTERS">REUTERS</option>
+                  <option value="FT">FT</option>
+                  <option value="CNBC">CNBC</option>
+                  <option value="SIX_AD_HOC">SIX_AD_HOC</option>
+                  <option value="SEC_8K">SEC_8K</option>
+                  <option value="SEC_13D">SEC_13D</option>
+                  <option value="BETAVILLE">BETAVILLE (BLOCKED)</option>
+                  <option value="BENZINGA">BENZINGA (BLOCKED)</option>
+                  <option value="SOCIAL">SOCIAL (BLOCKED)</option>
+                  <option value="OPTIONS_FLOW">OPTIONS_FLOW (BLOCKED)</option>
+                  <option value="PLAINTIFF_PR">PLAINTIFF_PR (BLOCKED)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="inp-headline">Headline / Wire Title</label>
+              <input id="inp-headline" type="text" placeholder="e.g. Blackstone in talks to take Bumble private for $1.50 billion equity value" />
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="inp-url">Source URL (Optional)</label>
+                <input id="inp-url" type="url" placeholder="www.reuters.com/markets/deals/..." />
+              </div>
+              <div>
+                <label class="field-label" for="inp-eval-ts">Eval Timestamp UTC</label>
+                <div style="display:flex;gap:4px;">
+                  <input id="inp-eval-ts" type="text" placeholder="2026-12-07T02:15:00Z (blank=now)" />
+                  <button id="btn-eval-ts-now" type="button" class="btn btn-sm">Now</button>
+                  <button id="btn-eval-ts-dec6-sip" type="button" class="btn btn-sm btn-amber" title="Set Post-Dec 6 21:15 ET SIP timestamp">23/5</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="inp-raw-paste">Scoop Body OR Raw JSON Scoop Payload</label>
+              <textarea id="inp-raw-paste" placeholder="Paste article text or JSON scoop payload..."></textarea>
+            </div>
+
+            <div class="form-grid-4">
+              <div>
+                <label class="field-label" for="inp-quote-basis">Quote Basis</label>
+                <select id="inp-quote-basis">
+                  <option value="">AUTO PARSE</option>
+                  <option value="PER_SHARE">PER_SHARE (Type I)</option>
+                  <option value="EQV_USD">EQV_USD (Type II)</option>
+                  <option value="EV_USD">EV_USD (Type III)</option>
+                  <option value="AMBIGUOUS_USD">AMBIGUOUS_USD</option>
+                  <option value="RANGE_PER_SHARE">RANGE_PER_SHARE (Type IV)</option>
+                  <option value="RANGE_EQV_USD">RANGE_EQV_USD (Type IV)</option>
+                  <option value="RANGE_EV_USD">RANGE_EV_USD (Type IV)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="inp-deal-value">Deal Value ($ or $B)</label>
+                <input id="inp-deal-value" type="number" step="any" placeholder="e.g. 205 or 1.50" />
+              </div>
+              <div>
+                <label class="field-label" for="inp-deal-unit">Value Unit</label>
+                <select id="inp-deal-unit">
+                  <option value="AUTO">AUTO</option>
+                  <option value="USD">RAW USD / $/SH</option>
+                  <option value="BILLIONS">BILLIONS ($B)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="inp-misread-type">Misread Type</label>
+                <select id="inp-misread-type">
+                  <option value="">AUTO</option>
+                  <option value="NONE">NONE</option>
+                  <option value="EV_VS_EQV">EV_VS_EQV</option>
+                  <option value="FX_LAG">FX_LAG</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label class="field-label" for="inp-v-low">Type IV V_low</label>
+                <input id="inp-v-low" type="number" step="any" placeholder="Range low" />
+              </div>
+              <div>
+                <label class="field-label" for="inp-v-high">Type IV V_high</label>
+                <input id="inp-v-high" type="number" step="any" placeholder="Range high" />
+              </div>
+              <div>
+                <label class="field-label" for="inp-fx-rate">EUR/USD FX Rate</label>
+                <input id="inp-fx-rate" type="number" step="any" placeholder="e.g. 1.085" />
+              </div>
+            </div>
+
+            <div class="form-grid-4">
+              <div>
+                <label class="field-label" for="inp-p-live">P_live ($)</label>
+                <input id="inp-p-live" type="number" step="any" placeholder="Auto" />
+              </div>
+              <div>
+                <label class="field-label" for="inp-p-unaffected">P_unaffected ($)</label>
+                <input id="inp-p-unaffected" type="number" step="any" placeholder="Auto" />
+              </div>
+              <div>
+                <label class="field-label" for="inp-p-session-low">Session Low ($)</label>
+                <input id="inp-p-session-low" type="number" step="any" placeholder="Auto" />
+              </div>
+              <div>
+                <label class="field-label" for="inp-spread-pct">Bid-Ask Spread</label>
+                <input id="inp-spread-pct" type="number" step="any" placeholder="e.g. 0.0025" />
+              </div>
+            </div>
+
+            <div id="t1-depth-hint" class="hidden" style="margin-bottom:10px;padding:7px 10px;background:var(--amber-bg);border:1px solid rgba(245,158,11,0.45);border-radius:5px;color:var(--amber-text);font-size:11.5px;"></div>
+
+            <details id="advanced-gate-overrides" style="margin-bottom:12px;">
+              <summary>Advanced Gate 0 / 2 / 3 / 4 Overrides</summary>
+              <div style="margin-top:8px;">
+                <div class="form-grid-3">
+                  <div>
+                    <label class="field-label" for="inp-acquirer">Acquirer Name</label>
+                    <input id="inp-acquirer" type="text" placeholder="e.g. Blackstone" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-gics-sector">GICS Sector</label>
+                    <input id="inp-gics-sector" type="text" placeholder="e.g. Health Care" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-buyer-type">Buyer Type</label>
+                    <select id="inp-buyer-type">
+                      <option value="STRATEGIC">STRATEGIC</option>
+                      <option value="PE_SPONSOR">PE_SPONSOR</option>
+                      <option value="CONSORTIUM">CONSORTIUM</option>
+                      <option value="UNKNOWN">UNKNOWN</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-4">
+                  <div>
+                    <label class="field-label" for="inp-sp-rating">S&amp;P Rating</label>
+                    <input id="inp-sp-rating" type="text" placeholder="e.g. A+" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-moodys-rating">Moody's Rating</label>
+                    <input id="inp-moodys-rating" type="text" placeholder="e.g. A1" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-duration-tier">Duration Tier</label>
+                    <select id="inp-duration-tier">
+                      <option value="B">Tier B (0.45 yr)</option>
+                      <option value="A">Tier A (0.25 yr)</option>
+                      <option value="C">Tier C (0.85 yr)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-buyer-vote">Buyer Vote (0/1)</label>
+                    <select id="inp-buyer-vote">
+                      <option value="0">0 (No Vote)</option>
+                      <option value="1">1 (+50 bps d_pin)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-4">
+                  <div>
+                    <label class="field-label" for="inp-consideration">Consideration</label>
+                    <select id="inp-consideration">
+                      <option value="">AUTO</option>
+                      <option value="ALL_CASH">ALL_CASH</option>
+                      <option value="ALL_CASH_PLUS_CVR">ALL_CASH_PLUS_CVR</option>
+                      <option value="STOCK">STOCK</option>
+                      <option value="MIXED_CASH_STOCK">MIXED_CASH_STOCK</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-depth-usd">Depth 50bps ($)</label>
+                    <input id="inp-depth-usd" type="number" step="any" placeholder="e.g. 65000" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-buyer-cash">Buyer Cash ($)</label>
+                    <input id="inp-buyer-cash" type="number" step="any" placeholder="Optional" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-buyer-revolver">Buyer Revolver ($)</label>
+                    <input id="inp-buyer-revolver" type="number" step="any" placeholder="Optional" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--text-secondary);">
+                  <label><input id="chk-rule-6190" type="checkbox" /> At Rule 6190 +20% Collar</label>
+                  <label><input id="chk-active-human" type="checkbox" checked /> Active Human Monitoring (2C)</label>
+                  <label><input id="chk-fda-bolton" type="checkbox" /> FDA-Approved Biopharma Bolt-on</label>
+                  <label><input id="chk-overlap-1v2" type="checkbox" /> #1 vs #2 Overlap</label>
+                  <label><input id="chk-ftc-lit" type="checkbox" /> Active FTC/DOJ Litigation</label>
+                  <label><input id="chk-cfius" type="checkbox" /> CFIUS Risk</label>
+                </div>
+              </div>
+            </details>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btn-evaluate-scoop" type="button" class="btn btn-primary" style="flex:1;justify-content:center;">
+                EVALUATE 6 GATES &amp; GENERATE HITL TICKET
+              </button>
+              <button id="btn-calc-forensics-only" type="button" class="btn">
+                Recalculate Forensics Only
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Verdict, Dec 6 Guard, SEC Forensics, Ladders & Gates -->
+        <div>
+          <!-- Verdict Banner -->
+          <div id="t1-verdict-banner" class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div class="mono" style="font-size:15px;font-weight:800;" id="t1-verdict-title">READY FOR SCOOP / SEC FORENSIC EVALUATION</div>
+                <div id="t1-verdict-sub" style="color:var(--text-secondary);font-size:11.5px;margin-top:2px;">
+                  Select a wire item, pick a control preset, or paste a Tier-1 scoop to run Gates 0&ndash;5C.
+                </div>
+              </div>
+              <div id="t1-verdict-badges" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+          </div>
+
+          <!-- Dec 6 23/5 Adverse Selection Guard Card -->
+          <div id="t1-dec6-card" class="hidden">
+            <div style="font-weight:800;font-size:13px;color:var(--crimson-text);margin-bottom:6px;" class="mono">
+              HIGH_HFT_ADVERSE_SELECTION_WARNING (Post-Dec 6 21:00&ndash;04:00 ET SIP &middot; Track 2C &middot; misread=NONE)
+            </div>
+            <div id="t1-dec6-detail" style="font-size:12px;margin-bottom:8px;color:var(--text-primary);">
+              Explicit human confirmation (&ge;10 chars) is required before finalizing or promoting this HITL ticket.
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:8px;cursor:pointer;">
+              <input id="chk-dec6-confirm" type="checkbox" />
+              Confirm explicit human rationale for why HFT algos haven't swept the ask
+            </label>
+            <textarea id="inp-dec6-rationale" placeholder="Enter >= 10 char human rationale (e.g., Confirmed Rule 6190 +20% collar cap with verified L2 liquidity)..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span id="dec6-char-count" class="mono" style="font-size:11px;color:var(--text-secondary);">0 / 10 chars min</span>
+              <button id="btn-dec6-resubmit" type="button" class="btn btn-crimson">Confirm &amp; Re-Evaluate Ticket</button>
+            </div>
+          </div>
+
+          <!-- SEC Forensics & Dual EV-vs-EqV Matrix -->
+          <div id="t1-forensics-card" class="card">
+            <div class="card-header">
+              <h2 class="card-title">SEC EDGAR Forensics &amp; Dual P_if_EqV vs P_if_EV Matrix</h2>
+              <div id="t1-forensics-badges" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span id="t1-filing-badge" class="badge badge-neutral">NO FILING LOADED</span>
+                <span id="t1-misread-badge" class="badge badge-neutral hidden"></span>
+                <span id="t1-makewhole-badge" class="badge badge-amber hidden">1.5% CONVERT MAKE-WHOLE GUARD</span>
+                <span id="t1-float-badge" class="badge badge-cyan hidden">STRIPPED FLOAT</span>
+              </div>
+            </div>
+
+            <div id="t1-dual-matrix-wrap">
+              <table id="t1-dual-matrix-table">
+                <thead>
+                  <tr>
+                    <th>Interpretation</th>
+                    <th class="num">Implied $/sh</th>
+                    <th class="num">vs M0/N_dil</th>
+                    <th class="num">Implied Prem %</th>
+                    <th>Engine Selection</th>
+                  </tr>
+                </thead>
+                <tbody id="t1-dual-matrix-tbody">
+                  <tr><td colspan="5" class="text-muted">Run forensics or evaluate a deal to populate Dual EV-vs-EqV table.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="matrix-grid">
+              <div class="sub-box">
+                <h3 class="sub-box-title">Diluted Share Count (N_dil Waterfall)</h3>
+                <table>
+                  <tbody id="t1-ndil-rows">
+                    <tr><td class="text-muted">Awaiting SEC 10-Q/10-K...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="sub-box">
+                <h3 class="sub-box-title">Strict Net Debt (ND_strict) &amp; Stripped Float</h3>
+                <table>
+                  <tbody id="t1-ndstrict-rows">
+                    <tr><td class="text-muted">Awaiting SEC 10-Q/10-K...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closed-Form L1/L2/L3 & p* HITL Ticket Card -->
+          <div id="t1-ladder-card" class="card">
+            <div class="card-header">
+              <h2 class="card-title">Closed-Form L1/L2/L3 Ladder, d_pin &amp; Spot vs L1 Implied p*</h2>
+              <div id="t1-pstar-badges" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+
+            <div id="t1-dpin-breakdown" class="kpi-grid" style="margin-bottom:10px;"></div>
+
+            <table id="t1-ladder-table" style="margin-bottom:10px;">
+              <thead>
+                <tr>
+                  <th>Tranche</th>
+                  <th class="num">Weight</th>
+                  <th class="num">Budget $</th>
+                  <th class="num">Exact L_i</th>
+                  <th class="num">Limit Tick</th>
+                  <th class="num">Shares</th>
+                  <th class="num">Est. Notional $</th>
+                </tr>
+              </thead>
+              <tbody id="t1-ladder-tbody">
+                <tr><td colspan="7" class="text-muted">No active ladder calculated yet.</td></tr>
+              </tbody>
+            </table>
+
+            <label class="field-label">Copyable HITL Limit Ticket (Zero Auto-Trade)</label>
+            <pre id="t1-hitl-ticket" class="ticket-pre">Awaiting gate evaluation...</pre>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btn-copy-hitl-ticket" type="button" class="btn btn-emerald" disabled>Copy HITL Limit Ticket</button>
+              <button id="btn-promote-position" type="button" class="btn btn-primary" disabled>Promote to Active Position (Tab 2)</button>
+            </div>
+          </div>
+
+          <!-- 9-Step Gate Matrix -->
+          <div id="t1-gates-card" class="card">
+            <div class="card-header">
+              <h2 class="card-title">Gate 0&ndash;5C Step-by-Step Audit Matrix</h2>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Gate</th>
+                  <th>Status</th>
+                  <th>Code</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="t1-gates-tbody">
+                <tr><td colspan="4" class="text-muted">No gate evaluation run yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-2" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">IRA Capital Sleeve Concurrency &amp; Anti-Waterfall Co-Pilot</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-secondary);">
+              <input id="chk-auto-poll-8k" type="checkbox" /> Auto-Poll 8-K every 60s
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-secondary);">
+              <input id="chk-t2-show-closed" type="checkbox" /> Show Closed
+            </label>
+            <button id="btn-toggle-open-pos" type="button" class="btn btn-primary">+ Open Position</button>
+            <button id="btn-refresh-positions" type="button" class="btn">&#8635; Refresh</button>
+          </div>
+        </div>
+        <div id="t2-sleeve-summary" class="kpi-grid"></div>
+      </div>
+
+      <!-- Open Position Drawer -->
+      <div id="t2-open-pos-panel" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title">Open Tracked HITL Position</h2>
+          <button id="btn-close-open-drawer" type="button" class="btn btn-sm">Close Form</button>
+        </div>
+        <div class="form-grid-4">
+          <div>
+            <label class="field-label" for="op-deal-id">Deal ID (Optional Actionable)</label>
+            <input id="op-deal-id" type="text" placeholder="e.g. ctrl_2026_ptc" />
+          </div>
+          <div>
+            <label class="field-label" for="op-ticker">Ticker</label>
+            <input id="op-ticker" type="text" placeholder="e.g. PTC" />
+          </div>
+          <div>
+            <label class="field-label" for="op-gics-sector">GICS Sector</label>
+            <input id="op-gics-sector" type="text" placeholder="e.g. Information Technology" />
+          </div>
+          <div>
+            <label class="field-label" for="op-acquirer">Acquirer Name</label>
+            <input id="op-acquirer" type="text" placeholder="e.g. Autodesk" />
+          </div>
+        </div>
+        <div class="form-grid-4">
+          <div>
+            <label class="field-label" for="op-track">Track</label>
+            <select id="op-track">
+              <option value="TRACK_2A">TRACK_2A (T_5)</option>
+              <option value="TRACK_2B">TRACK_2B (T_8)</option>
+              <option value="TRACK_2C">TRACK_2C (T_2)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="op-cmax">C_max ($)</label>
+            <input id="op-cmax" type="number" step="any" value="190000" />
+          </div>
+          <div>
+            <label class="field-label" for="op-financing-group">Financing Group</label>
+            <input id="op-financing-group" type="text" placeholder="Optional" />
+          </div>
+          <div>
+            <label class="field-label" for="op-l1-px">L1 Price ($)</label>
+            <input id="op-l1-px" type="number" step="any" placeholder="e.g. 180.50" />
+          </div>
+        </div>
+        <div class="form-grid-4">
+          <div>
+            <label class="field-label" for="op-l1-sh">L1 Shares</label>
+            <input id="op-l1-sh" type="number" step="any" placeholder="Auto if blank" />
+          </div>
+          <div>
+            <label class="field-label" for="op-l2-px">L2 Price ($)</label>
+            <input id="op-l2-px" type="number" step="any" placeholder="Optional" />
+          </div>
+          <div>
+            <label class="field-label" for="op-l2-sh">L2 Shares</label>
+            <input id="op-l2-sh" type="number" step="any" placeholder="Auto if blank" />
+          </div>
+          <div>
+            <label class="field-label" for="op-l3-px">L3 Price ($)</label>
+            <input id="op-l3-px" type="number" step="any" placeholder="Optional" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button id="btn-submit-open-pos" type="button" class="btn btn-emerald">Confirm &amp; Open HITL Position</button>
+        </div>
+      </div>
+
+      <div id="t2-positions-list"></div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-3" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Oct&ndash;Dec 2026 Audited Control Universe (17 Tickers &middot; Full Denominator)</h2>
+            <div id="t3-run-meta" class="mono" style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Loading control universe scorecard...</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-secondary);">
+              <input id="chk-bt-include-live" type="checkbox" /> Include Live Terminal Deals
+            </label>
+            <button id="btn-run-backtest" type="button" class="btn btn-primary">&#9654; Run / Re-Run Control Universe Backtest</button>
+          </div>
+        </div>
+
+        <div id="t3-kpi-grid" class="kpi-grid"></div>
+
+        <div class="filter-bar">
+          <div id="t3-filter-chips" class="filter-chips">
+            <button type="button" class="chip-btn active" data-status="ALL">ALL</button>
+            <button type="button" class="chip-btn" data-status="FILLED">FILLED</button>
+            <button type="button" class="chip-btn" data-status="SKIPPED">SKIPPED</button>
+            <button type="button" class="chip-btn" data-status="REJECTED">REJECTED</button>
+            <button type="button" class="chip-btn" data-status="TAKE_UNDER">TAKE_UNDER</button>
+            <button type="button" class="chip-btn" data-status="UNFILLED_ABOVE_L1">UNFILLED_ABOVE_L1</button>
+            <button type="button" class="chip-btn" data-status="WARNING_UNCONFIRMED">WARNING_UNCONFIRMED</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="sel-t3-track" style="width:auto;">
+              <option value="ALL">ALL TRACKS</option>
+              <option value="TRACK_2A">TRACK_2A</option>
+              <option value="TRACK_2B">TRACK_2B</option>
+              <option value="TRACK_2C">TRACK_2C</option>
+              <option value="NONE">NONE / REJECTED</option>
+            </select>
+            <input id="inp-t3-search" type="text" placeholder="Search ticker / reason..." style="width:190px;" />
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table id="t3-scorecard-table">
+            <thead>
+              <tr>
+                <th>Ticker &amp; Group</th>
+                <th>Source &amp; Track</th>
+                <th>Gate / Fill</th>
+                <th>Pass / Reject Reason &amp; Forensics</th>
+                <th class="num">Live / Adj / Pin / Break</th>
+                <th class="num">d_pin / L1 / p*</th>
+                <th class="num">Realized / Exp EV</th>
+                <th class="num">Counterfactual / $SGOV</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="t3-scorecard-tbody">
+              <tr><td colspan="9" class="text-muted">Loading 17-ticker control universe...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

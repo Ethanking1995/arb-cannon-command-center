@@ -1,10 +1,35 @@
-# Python virtual environment & caches
+# Internal agent orchestration & metadata
+.agents/
+
+# Python virtual environments, caches & coverage
 .venv/
 venv/
+arb_cannon/.venv/
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Build & packaging artifacts
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Runtime SQLite databases & data directories
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite*
+
+# Logs, temporary files & backups
+*.log
+*.tmp
+*.bak
 
 # Local secrets & environment variables
 .env

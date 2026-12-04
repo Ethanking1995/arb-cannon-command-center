@@ -1,0 +1,1365 @@
+# Arb Cannon v2.0 — Audited Oct–Dec 2026 17-Ticker Control Universe (Full Denominator)
+# Zero ticker-name special-casing: every entry deserializes verbatim to DealEvaluationRequest.
+version: "2.0.0"
+universe_name: "OCT_DEC_2026_CONTROL_UNIVERSE"
+description: "Audited 17-ticker Oct-Dec 2026 M&A control universe (full denominator, zero ticker special-casing)"
+
+macro_baseline:
+  vix: 18.5
+  hy_oas_pct: 0.0320
+  hy_oas_5d_chg_bps: 5.0
+  dtb3_pct: 0.0450
+  dff_pct: 0.0450
+  source: "CONTROL_UNIVERSE_SEED_2026"
+
+deals:
+  - control_meta:
+      ticker: "PTC"
+      control_group: "TRACK_2C_COLLAR"
+      event_date: "2026-10-05"
+      notes: "Track 2C Rule 6190 +20.00% overnight collar (144.00 -> 172.80) pre-SIP; L1+L2 fill before DA at $205/sh."
+      expected_gate_status: "PASS"
+      expected_outcome_status: "ACTIONABLE"
+      expected_track: "TRACK_2C"
+      expected_rejection_code: null
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_ptc"
+      ticker: "PTC"
+      target_name: "PTC Inc."
+      acquirer_name: "Autodesk"
+      gics_sector: "Information Technology"
+      financing_group: "Autodesk_Cash_IG"
+      scoop_timestamp_utc: "2026-10-05T00:05:00Z"
+      eval_timestamp_utc: "2026-10-05T00:15:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 17280000000.0
+        addv_20d_usd: 145000000.0
+        p_unaffected: 144.00
+        p_reference_close: 144.00
+        p_live: 172.80
+        p_session_low: 171.50
+        bid_ask_spread_pct: 0.0025
+        depth_within_50bps_usd: 120000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "FT"
+        headline: "Autodesk in buyout talks for PTC at $205/sh as shares hit +20% overnight collar"
+        scoop_text: "Tier-1 report confirms two-way buyout talks ahead of Monday open."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+        at_rule_6190_collar: true
+        active_human_monitoring: true
+        unattended_resting_bid: false
+        misread_type: "NONE"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 12000000000.0
+        buyer_revolver_avail_usd: 10000000000.0
+        buyer_debt_capacity_at_275x_usd: 15000000000.0
+        buyer_pf_net_debt_to_ebitda: 2.20
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 205.00
+      forensics:
+        ticker: "PTC"
+        cik: "0000857005"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 118500000.0
+        n_rsu_psu: 1500000.0
+        d_par: 1850000000.0
+        c_unrestricted_corp: 260000000.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-10-05"
+      da_timestamp_utc: "2026-10-05T11:30:00Z"
+      p_8k_actual: 205.00
+      da_open_price: 197.50
+      d_pin_actual_at_8k: 0.0447
+      hours_to_da: 11.25
+      holding_days_actual: 1
+      exit_5d_8d_price: 196.195
+
+  - control_meta:
+      ticker: "BMBL"
+      control_group: "TRACK_2C_EV_EQV"
+      event_date: "2026-10-13"
+      notes: "Track 2C EV-vs-EqV Up-C misread ($1.50B EqV across 170.068M units = $8.82 vs $7.32 EV-misread); pre-Dec 6 SIP."
+      expected_gate_status: "PASS"
+      expected_outcome_status: "ACTIONABLE"
+      expected_track: "TRACK_2C"
+      expected_rejection_code: null
+      expected_dec6_warning: false
+      expected_misread_flag: "ACCOUNTING_MISREAD_OPPORTUNITY"
+    evaluation_request:
+      deal_id: "ctrl_2026_bmbl"
+      ticker: "BMBL"
+      target_name: "Bumble Inc."
+      acquirer_name: "Blackstone"
+      gics_sector: "Communication Services"
+      financing_group: "Blackstone_PE"
+      scoop_timestamp_utc: "2026-10-13T01:05:00Z"
+      eval_timestamp_utc: "2026-10-13T01:15:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 1020408000.0
+        addv_20d_usd: 32000000.0
+        p_unaffected: 6.00
+        p_reference_close: 6.50
+        p_live: 7.10
+        p_session_low: 7.00
+        bid_ask_spread_pct: 0.0030
+        depth_within_50bps_usd: 65000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "REUTERS"
+        headline: "Blackstone in talks to take Bumble private for $1.50 billion equity value"
+        scoop_text: "Market pins BMBL below EqV value assuming net debt subtraction."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "PE_SPONSOR"
+        single_buyer: true
+        active_human_monitoring: true
+        unattended_resting_bid: false
+        misread_type: "EV_VS_EQV"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 2500000000.0
+        buyer_revolver_avail_usd: 1000000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 2.50
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "EQV_USD"
+        headline_amount_usd: 1500000000.0
+      forensics:
+        ticker: "BMBL"
+        cik: "0001830043"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 170068000.0
+        n_rsu_psu: 0.0
+        d_par: 445917000.0
+        c_total_cash_and_equivalents: 190258000.0
+        c_unrestricted_corp: 190258000.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-10-13"
+      da_timestamp_utc: "2026-10-13T12:00:00Z"
+      p_8k_actual: 8.95
+      da_open_price: 8.70
+      d_pin_actual_at_8k: 0.0299
+      hours_to_da: 10.75
+      holding_days_actual: 1
+      exit_5d_8d_price: 8.695
+
+  - control_meta:
+      ticker: "SGRY"
+      control_group: "TRACK_2C_COLLAR_DEC6"
+      event_date: "2026-12-07"
+      notes: "Post-Dec 6 23/5 SIP window (21:15 EST) +20% collar with misread_type=NONE; triggers HIGH_HFT_ADVERSE_SELECTION_WARNING, confirmed HITL."
+      expected_gate_status: "PASS"
+      expected_outcome_status: "ACTIONABLE"
+      expected_track: "TRACK_2C"
+      expected_rejection_code: null
+      expected_dec6_warning: true
+    evaluation_request:
+      deal_id: "ctrl_2026_sgry"
+      ticker: "SGRY"
+      target_name: "Surgery Partners Inc."
+      acquirer_name: "Bain Capital"
+      gics_sector: "Health Care"
+      financing_group: "Bain_PE"
+      scoop_timestamp_utc: "2026-12-07T02:05:00Z"
+      eval_timestamp_utc: "2026-12-07T02:15:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 2016000000.0
+        addv_20d_usd: 42000000.0
+        p_unaffected: 15.75
+        p_reference_close: 15.75
+        p_live: 18.90
+        p_session_low: 18.75
+        bid_ask_spread_pct: 0.0030
+        depth_within_50bps_usd: 55000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "BLOOMBERG"
+        headline: "Bain Capital in buyout talks for Surgery Partners at $25/sh"
+        scoop_text: "Post-Dec 6 SIP window collar opportunity with manual Level-2 verification."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "PE_SPONSOR"
+        single_buyer: true
+        at_rule_6190_collar: true
+        active_human_monitoring: true
+        unattended_resting_bid: false
+        misread_type: "NONE"
+        user_adverse_selection_confirmed: true
+        user_adverse_selection_rationale: "Confirmed Rule 6190 +20% collar cap at $18.90 with verified L2 ask liquidity"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 5000000000.0
+        buyer_revolver_avail_usd: 3000000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 2.40
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 25.00
+      forensics:
+        ticker: "SGRY"
+        cik: "0001638833"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 126500000.0
+        n_rsu_psu: 1500000.0
+        d_par: 2850000000.0
+        c_unrestricted_corp: 220000000.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-12-08"
+      da_timestamp_utc: "2026-12-08T12:30:00Z"
+      p_8k_actual: 25.00
+      da_open_price: 24.30
+      d_pin_actual_at_8k: 0.0299
+      hours_to_da: 34.25
+      holding_days_actual: 2
+      exit_5d_8d_price: 24.295
+
+  - control_meta:
+      ticker: "BWIN"
+      control_group: "TRACK_2A_CONVERGENCE"
+      event_date: "2026-11-10"
+      notes: "Track 2A fast convergence ('advanced talks') with 1.5% Convertible Make-Whole Guard triggered ($300M converts > 5% M0)."
+      expected_gate_status: "PASS"
+      expected_outcome_status: "ACTIONABLE"
+      expected_track: "TRACK_2A"
+      expected_rejection_code: null
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_bwin"
+      ticker: "BWIN"
+      target_name: "The Baldwin Insurance Group Inc."
+      acquirer_name: "Marsh McLennan"
+      gics_sector: "Financials"
+      financing_group: "MMC_IG_Cash"
+      scoop_timestamp_utc: "2026-11-10T15:25:00Z"
+      eval_timestamp_utc: "2026-11-10T15:35:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 4140000000.0
+        addv_20d_usd: 52000000.0
+        p_unaffected: 36.00
+        p_reference_close: 36.00
+        p_live: 41.50
+        p_session_low: 41.20
+        bid_ask_spread_pct: 0.0022
+        depth_within_50bps_usd: 95000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "WSJ"
+        headline: "Marsh McLennan in advanced talks to acquire Baldwin Insurance for $48/sh"
+        scoop_text: "Deal expected within days with committed IG cash and revolver."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+        has_near_term_phrasing: true
+        has_uncommitted_or_complex_lbo_debt: false
+        misread_type: "NONE"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 4500000000.0
+        buyer_revolver_avail_usd: 4000000000.0
+        buyer_debt_capacity_at_275x_usd: 5000000000.0
+        buyer_pf_net_debt_to_ebitda: 2.10
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 48.00
+      forensics:
+        ticker: "BWIN"
+        cik: "0001781755"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 108000000.0
+        n_rsu_psu: 2500000.0
+        option_tranches:
+          - shares: 4000000.0
+            strike_price: 30.0
+        n_converts: 3000000.0
+        convertible_debt_usd: 300000000.0
+        fundamental_change_grid_parsed: false
+        n_makewhole_buf_parsed: 0.0
+        d_par: 1550000000.0
+        c_unrestricted_corp: 140000000.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-11-16"
+      da_timestamp_utc: "2026-11-16T12:00:00Z"
+      p_8k_actual: 48.00
+      da_open_price: 46.70
+      d_pin_actual_at_8k: 0.0299
+      hours_to_da: 140.4
+      holding_days_actual: 4
+      exit_5d_8d_price: 46.645
+
+  - control_meta:
+      ticker: "QGEN"
+      control_group: "TRACK_2C_FX_LAG"
+      event_date: "2026-10-21"
+      notes: "Track 2C EUR/USD ADR FX lag (EUR 46.50 * 1.08495 = $50.45/sh vs $43.00 ADR spot); NYSE-primary USD SEC filer."
+      expected_gate_status: "PASS"
+      expected_outcome_status: "ACTIONABLE"
+      expected_track: "TRACK_2C"
+      expected_rejection_code: null
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_qgen"
+      ticker: "QGEN"
+      target_name: "QIAGEN N.V."
+      acquirer_name: "EQT AB"
+      gics_sector: "Health Care"
+      financing_group: "EQT_PE_Europe"
+      scoop_timestamp_utc: "2026-10-21T01:00:00Z"
+      eval_timestamp_utc: "2026-10-21T01:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NYSE"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 8775000000.0
+        addv_20d_usd: 95000000.0
+        p_unaffected: 39.00
+        p_reference_close: 40.00
+        p_live: 43.00
+        p_session_low: 42.80
+        bid_ask_spread_pct: 0.0020
+        depth_within_50bps_usd: 110000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "BLOOMBERG"
+        headline: "EQT in advanced buyout talks for QIAGEN at EUR 46.50/sh ($50.45/sh USD)"
+        scoop_text: "US ADR trades at $43.00 lagging EUR/USD conversion."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "PE_SPONSOR"
+        single_buyer: true
+        active_human_monitoring: true
+        unattended_resting_bid: false
+        misread_type: "FX_LAG"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 10000000000.0
+        buyer_revolver_avail_usd: 8000000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 2.30
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 50.45
+      forensics:
+        ticker: "QGEN"
+        cik: "0001157941"
+        filing_form: "20-F"
+        filing_date: "2026-09-30"
+        n_basic: 222000000.0
+        n_rsu_psu: 3000000.0
+        d_par: 1550000000.0
+        c_unrestricted_corp: 800000000.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-10-21"
+      da_timestamp_utc: "2026-10-21T12:00:00Z"
+      p_8k_actual: 50.45
+      da_open_price: 49.00
+      d_pin_actual_at_8k: 0.0299
+      hours_to_da: 10.83
+      holding_days_actual: 1
+      exit_5d_8d_price: 49.03
+
+  - control_meta:
+      ticker: "ASH"
+      control_group: "GATE_5C_MARKET_LOW_SKIP"
+      event_date: "2026-11-09"
+      notes: "Tier C (0.85 yr) pulls L1 ($70.42) below market session low ($73.00) -> SKIPPED_MARKET_LOW; AMBIGUOUS_USD $4.0B invalidates EV ($50 < $60) and flags ACCOUNTING_MISREAD_OPPORTUNITY."
+      expected_gate_status: "SKIPPED_MARKET_LOW"
+      expected_outcome_status: "SKIPPED"
+      expected_track: "TRACK_2A"
+      expected_rejection_code: "G5C_L1_BELOW_MARKET_LOW"
+      expected_dec6_warning: false
+      expected_misread_flag: "ACCOUNTING_MISREAD_OPPORTUNITY"
+    evaluation_request:
+      deal_id: "ctrl_2026_ash"
+      ticker: "ASH"
+      target_name: "Ashland Inc."
+      acquirer_name: "StrategicChem AG"
+      gics_sector: "Materials"
+      financing_group: "StrategicChem_IG"
+      scoop_timestamp_utc: "2026-11-09T14:55:00Z"
+      eval_timestamp_utc: "2026-11-09T15:05:00Z"
+      market:
+        domicile: "US"
+        exchange: "NYSE"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 3000000000.0
+        addv_20d_usd: 40000000.0
+        p_unaffected: 60.00
+        p_reference_close: 60.00
+        p_live: 73.50
+        p_session_low: 73.00
+        bid_ask_spread_pct: 0.0020
+        depth_within_50bps_usd: 60000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "REUTERS"
+        headline: "StrategicChem in advanced talks to acquire Ashland for $4.0 billion"
+        scoop_text: "Cross-border regulatory review requires Tier C 0.85 yr duration discount."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+        has_near_term_phrasing: true
+        misread_type: "NONE"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 4000000000.0
+        buyer_revolver_avail_usd: 3000000000.0
+        buyer_debt_capacity_at_275x_usd: 3000000000.0
+        buyer_pf_net_debt_to_ebitda: 2.10
+      antitrust:
+        duration_tier: "C"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "AMBIGUOUS_USD"
+        headline_amount_usd: 4000000000.0
+      forensics:
+        ticker: "ASH"
+        cik: "0001674862"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 50000000.0
+        n_rsu_psu: 0.0
+        d_par: 1650000000.0
+        c_unrestricted_corp: 150000000.0
+      macro:
+        vix: 22.0
+        hy_oas_pct: 0.0400
+        hy_oas_5d_chg_bps: 15.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 64.00
+
+  - control_meta:
+      ticker: "BILL"
+      control_group: "GATE_1_SIGNED_8K"
+      event_date: "2026-11-18"
+      notes: "Signed 8-K Item 1.01 DA already filed at $63.25/sh while spot sits at $64.90 -> G1_ALREADY_SIGNED_8K."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G1_ALREADY_SIGNED_8K"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_bill"
+      ticker: "BILL"
+      target_name: "BILL Holdings Inc."
+      acquirer_name: "Hellman & Friedman"
+      gics_sector: "Information Technology"
+      financing_group: "HF_PE"
+      scoop_timestamp_utc: "2026-11-18T14:00:00Z"
+      eval_timestamp_utc: "2026-11-18T14:05:00Z"
+      market:
+        domicile: "US"
+        exchange: "NYSE"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 5800000000.0
+        addv_20d_usd: 110000000.0
+        p_unaffected: 57.63
+        p_reference_close: 57.63
+        p_live: 64.90
+        p_session_low: 64.50
+        bid_ask_spread_pct: 0.0020
+        depth_within_50bps_usd: 120000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "SEC_8K"
+        headline: "BILL Holdings signed 8-K Item 1.01 entry into a material definitive agreement at $63.25/sh"
+        scoop_text: "Post-announcement definitive merger agreement filed."
+        confirms_two_way_talks: true
+        is_signed_8k: true
+      track_input:
+        buyer_type: "PE_SPONSOR"
+        single_buyer: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 6000000000.0
+        buyer_revolver_avail_usd: 4000000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 2.50
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 63.25
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-11-18"
+      da_timestamp_utc: "2026-11-18T13:00:00Z"
+      p_8k_actual: 63.25
+      da_open_price: 63.10
+      d_pin_actual_at_8k: 0.025
+      hours_to_da: 0.0
+      holding_days_actual: 5
+      exit_5d_8d_price: 61.80
+
+  - control_meta:
+      ticker: "INSM"
+      control_group: "TRACK_2B_STRATEGIC_BOLTON"
+      event_date: "2026-11-18"
+      notes: "Track 2B 4-part override ('potentially weeks away', A+/A1 buyer, d_pin=1.75%<=3%, width=20%<=25%, P_live=$78<=L1=$82.66); T_8 time-stop loss."
+      expected_gate_status: "PASS"
+      expected_outcome_status: "ACTIONABLE"
+      expected_track: "TRACK_2B"
+      expected_rejection_code: null
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_insm"
+      ticker: "INSM"
+      target_name: "Insmed Inc."
+      acquirer_name: "Merck & Co."
+      gics_sector: "Health Care"
+      financing_group: "Merck_IG_APlus"
+      scoop_timestamp_utc: "2026-11-18T15:00:00Z"
+      eval_timestamp_utc: "2026-11-18T15:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 11200000000.0
+        addv_20d_usd: 165000000.0
+        p_unaffected: 70.00
+        p_reference_close: 70.00
+        p_live: 78.00
+        p_session_low: 77.40
+        bid_ask_spread_pct: 0.0018
+        depth_within_50bps_usd: 140000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "WSJ"
+        headline: "Merck evaluating Insmed acquisition at $90-$110/sh, deal potentially weeks away"
+        scoop_text: "Single A+/A1 strategic bolt-on with bounded range."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+        buyer_sp_rating: "A+"
+        buyer_moodys_rating: "A1"
+        has_lbo_or_preferred_syndication: false
+        misread_type: "NONE"
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 18000000000.0
+        buyer_revolver_avail_usd: 10000000000.0
+        buyer_debt_capacity_at_275x_usd: 15000000000.0
+        buyer_pf_net_debt_to_ebitda: 1.60
+      antitrust:
+        duration_tier: "A"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "RANGE_PER_SHARE"
+        v_low: 90.00
+        v_high: 110.00
+      forensics:
+        ticker: "INSM"
+        cik: "0001104506"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 157000000.0
+        n_rsu_psu: 3000000.0
+        d_par: 550000000.0
+        c_unrestricted_corp: 1200000000.0
+      macro:
+        vix: 18.0
+        hy_oas_pct: 0.0300
+        hy_oas_5d_chg_bps: 0.0
+        r_f_pct: 0.0400
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 8
+      exit_5d_8d_price: 71.00
+
+  - control_meta:
+      ticker: "GPN"
+      control_group: "GATE_2A_DEBT_FLOAT_STRIP"
+      event_date: "2026-10-30"
+      notes: "Strips $4,280.9M merchant settlement float from $5,570.261M cash -> ND_strict=$20,622.976M; rejects at Gate 2A (G2A_UNCOMMITTED_LBO_DEBT) + Gate 3 excess leverage."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G2A_UNCOMMITTED_LBO_DEBT"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_gpn"
+      ticker: "GPN"
+      target_name: "Global Payments Inc."
+      acquirer_name: "Silver Lake / PE Consortium"
+      gics_sector: "Financials"
+      financing_group: "SilverLake_LBO"
+      scoop_timestamp_utc: "2026-10-30T15:00:00Z"
+      eval_timestamp_utc: "2026-10-30T15:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NYSE"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 22730000000.0
+        addv_20d_usd: 245000000.0
+        p_unaffected: 85.72
+        p_reference_close: 85.72
+        p_live: 96.84
+        p_session_low: 96.50
+        bid_ask_spread_pct: 0.0020
+        depth_within_50bps_usd: 200000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0102
+      wire:
+        source_outlet: "FT"
+        headline: "PE consortium in advanced talks on $47.5B EV complex LBO for Global Payments with uncommitted debt"
+        scoop_text: "LBO debt syndication pending and financing not yet committed."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "CONSORTIUM"
+        single_buyer: false
+        has_near_term_phrasing: true
+        has_uncommitted_or_complex_lbo_debt: true
+        has_lbo_or_preferred_syndication: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 15000000000.0
+        buyer_revolver_avail_usd: 10000000000.0
+        buyer_debt_capacity_at_275x_usd: 40000000000.0
+        buyer_pf_net_debt_to_ebitda: 4.50
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "EV_USD"
+        headline_amount_usd: 47500000000.0
+      forensics:
+        ticker: "GPN"
+        cik: "0001123360"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 263000000.0
+        n_rsu_psu: 2163000.0
+        d_par: 21912337000.0
+        c_total_cash_and_equivalents: 5570261000.0
+        c_restricted: 0.0
+        c_settlement_float: 4280900000.0
+        c_custodial_funds: 0.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 85.72
+
+  - control_meta:
+      ticker: "ZS"
+      control_group: "GATE_3_NON_CASH_STOCK"
+      event_date: "2026-10-15"
+      notes: "All-stock / non-cash consideration rejected at Gate 3 (G3_NON_CASH_CONSIDERATION)."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: "TRACK_2A"
+      expected_rejection_code: "G3_NON_CASH_CONSIDERATION"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_zs"
+      ticker: "ZS"
+      target_name: "Zscaler Inc."
+      acquirer_name: "Palo Alto Networks"
+      gics_sector: "Information Technology"
+      financing_group: "PANW_Stock"
+      scoop_timestamp_utc: "2026-10-15T14:30:00Z"
+      eval_timestamp_utc: "2026-10-15T14:40:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 28000000000.0
+        addv_20d_usd: 320000000.0
+        p_unaffected: 185.00
+        p_reference_close: 185.00
+        p_live: 205.00
+        p_session_low: 203.00
+        bid_ask_spread_pct: 0.0018
+        depth_within_50bps_usd: 250000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "WSJ"
+        headline: "Palo Alto Networks in advanced talks to acquire Zscaler in $230/sh all-stock deal"
+        scoop_text: "All-stock merger consideration structure."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+        has_near_term_phrasing: true
+      solvency:
+        consideration_type: "STOCK"
+        buyer_unrestricted_cash_usd: 45000000000.0
+        buyer_revolver_avail_usd: 5000000000.0
+        buyer_debt_capacity_at_275x_usd: 10000000000.0
+        buyer_pf_net_debt_to_ebitda: 1.50
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 1
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 230.00
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 186.50
+
+  - control_meta:
+      ticker: "KNTK"
+      control_group: "GATE_1_UNANCHORED_OVERLAP"
+      event_date: "2026-10-22"
+      notes: "Unanchored leak (no credible deal price/range) + horizontal overlap -> G1_UNANCHORED_LEAK (+ G4_ANTITRUST_1_VS_2)."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G1_UNANCHORED_LEAK"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_kntk"
+      ticker: "KNTK"
+      target_name: "Kinetik Holdings Inc."
+      acquirer_name: "Targa Resources"
+      gics_sector: "Energy"
+      financing_group: "TRGP_Energy"
+      scoop_timestamp_utc: "2026-10-22T15:00:00Z"
+      eval_timestamp_utc: "2026-10-22T15:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NYSE"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 6200000000.0
+        addv_20d_usd: 55000000.0
+        p_unaffected: 42.00
+        p_reference_close: 42.00
+        p_live: 45.50
+        p_session_low: 45.00
+        bid_ask_spread_pct: 0.0025
+        depth_within_50bps_usd: 80000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "BLOOMBERG"
+        headline: "Kinetik exploring strategic options amid rival midstream interest, no price disclosed"
+        scoop_text: "Unanchored leak with no price or valuation range and Permian overlap."
+        confirms_two_way_talks: true
+        is_unanchored: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 6000000000.0
+        buyer_revolver_avail_usd: 4000000000.0
+        buyer_debt_capacity_at_275x_usd: 4000000000.0
+        buyer_pf_net_debt_to_ebitda: 2.50
+      antitrust:
+        is_number_1_vs_number_2_horizontal_overlap: true
+        horizontal_us_share: 0.38
+        duration_tier: "C"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: null
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 41.80
+
+  - control_meta:
+      ticker: "CART"
+      control_group: "GATE_4_ANTITRUST"
+      event_date: "2026-11-12"
+      notes: "#1 vs #2 US grocery delivery horizontal antitrust overlap (65% share + FTC/DOJ litigation) -> G4_ANTITRUST_1_VS_2."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: "TRACK_2A"
+      expected_rejection_code: "G4_ANTITRUST_1_VS_2"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_cart"
+      ticker: "CART"
+      target_name: "Maplebear Inc. (Instacart)"
+      acquirer_name: "DoorDash"
+      gics_sector: "Consumer Staples"
+      financing_group: "DASH_Cash"
+      scoop_timestamp_utc: "2026-11-12T15:00:00Z"
+      eval_timestamp_utc: "2026-11-12T15:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 10800000000.0
+        addv_20d_usd: 140000000.0
+        p_unaffected: 41.00
+        p_reference_close: 41.00
+        p_live: 48.00
+        p_session_low: 47.60
+        bid_ask_spread_pct: 0.0020
+        depth_within_50bps_usd: 120000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "WSJ"
+        headline: "DoorDash in advanced talks to acquire Instacart for $62/sh"
+        scoop_text: "#1 vs #2 US grocery delivery horizontal antitrust overlap."
+        confirms_two_way_talks: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+        has_near_term_phrasing: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 12000000000.0
+        buyer_revolver_avail_usd: 8000000000.0
+        buyer_debt_capacity_at_275x_usd: 8000000000.0
+        buyer_pf_net_debt_to_ebitda: 2.00
+      antitrust:
+        is_number_1_vs_number_2_horizontal_overlap: true
+        horizontal_us_share: 0.65
+        has_active_ftc_doj_litigation: true
+        duration_tier: "C"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 62.00
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 40.50
+
+  - control_meta:
+      ticker: "LIND"
+      control_group: "GATE_1_SIGNED_8K"
+      event_date: "2026-11-24"
+      notes: "Already-signed Form 8-K Item 1.01 DA at $24/sh -> G1_ALREADY_SIGNED_8K."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G1_ALREADY_SIGNED_8K"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_lind"
+      ticker: "LIND"
+      target_name: "Lindblad Expeditions Holdings"
+      acquirer_name: "Royal Caribbean"
+      gics_sector: "Consumer Discretionary"
+      financing_group: "RCL_Cash"
+      scoop_timestamp_utc: "2026-11-24T14:00:00Z"
+      eval_timestamp_utc: "2026-11-24T14:05:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 1050000000.0
+        addv_20d_usd: 26000000.0
+        p_unaffected: 19.00
+        p_reference_close: 19.00
+        p_live: 23.80
+        p_session_low: 23.60
+        bid_ask_spread_pct: 0.0025
+        depth_within_50bps_usd: 45000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "SEC_8K"
+        headline: "Lindblad signed 8-K definitive agreement for $24/sh cash buyout"
+        scoop_text: "Form 8-K Item 1.01 already filed."
+        confirms_two_way_talks: true
+        is_signed_8k: true
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 2000000000.0
+        buyer_revolver_avail_usd: 1500000000.0
+        buyer_debt_capacity_at_275x_usd: 1000000000.0
+        buyer_pf_net_debt_to_ebitda: 2.30
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 24.00
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-11-24"
+      da_timestamp_utc: "2026-11-24T13:00:00Z"
+      p_8k_actual: 24.00
+      da_open_price: 23.75
+      d_pin_actual_at_8k: 0.015
+      hours_to_da: 0.0
+      holding_days_actual: 5
+      exit_5d_8d_price: 23.70
+
+  - control_meta:
+      ticker: "RYTM"
+      control_group: "GATE_1_BETAVILLE_BLOCK"
+      event_date: "2026-11-04"
+      notes: "Betaville $150/sh rumor while spot trades at $120.23 -> hard-blocked at Gate 1 (G1_BLOCKED_SOURCE)."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G1_BLOCKED_SOURCE"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_rytm"
+      ticker: "RYTM"
+      target_name: "Rhythm Pharmaceuticals Inc."
+      acquirer_name: "Undisclosed Pharma"
+      gics_sector: "Health Care"
+      financing_group: "Pharma_Cash"
+      scoop_timestamp_utc: "2026-11-04T15:00:00Z"
+      eval_timestamp_utc: "2026-11-04T15:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 6559374750.0
+        addv_20d_usd: 85000000.0
+        p_unaffected: 95.00
+        p_reference_close: 95.00
+        p_live: 120.23
+        p_session_low: 118.50
+        bid_ask_spread_pct: 0.0025
+        depth_within_50bps_usd: 90000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "BETAVILLE"
+        headline: "Betaville uncooked alert: Rhythm Pharmaceuticals could draw $150/sh pharma takeover bid"
+        scoop_text: "Secondary rumor mill; no Tier-1 confirmation."
+        confirms_two_way_talks: false
+      track_input:
+        buyer_type: "STRATEGIC"
+        single_buyer: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 15000000000.0
+        buyer_revolver_avail_usd: 5000000000.0
+        buyer_debt_capacity_at_275x_usd: 5000000000.0
+        buyer_pf_net_debt_to_ebitda: 1.50
+      antitrust:
+        duration_tier: "A"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 150.00
+      forensics:
+        ticker: "RYTM"
+        cik: "0001649904"
+        filing_form: "10-Q"
+        filing_date: "2026-09-30"
+        n_basic: 69046050.0
+        n_rsu_psu: 0.0
+        d_par: 106181000.0
+        c_unrestricted_corp: 39981000.0
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 98.50
+
+  - control_meta:
+      ticker: "TSLA"
+      control_group: "GATE_1_SOCIAL_SOLVENCY"
+      event_date: "2026-11-02"
+      notes: "Social buyout rumor + $1.12T Target EV exceeds 1.25x solvency -> G1_BLOCKED_SOURCE (+ G3_INSUFFICIENT_SOLVENCY)."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G1_BLOCKED_SOURCE"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_tsla"
+      ticker: "TSLA"
+      target_name: "Tesla Inc."
+      acquirer_name: "Consortium Rumor"
+      gics_sector: "Consumer Discretionary"
+      financing_group: "Social_Rumor"
+      scoop_timestamp_utc: "2026-11-02T15:00:00Z"
+      eval_timestamp_utc: "2026-11-02T15:05:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 950000000000.0
+        addv_20d_usd: 22000000000.0
+        p_unaffected: 300.00
+        p_reference_close: 300.00
+        p_live: 312.00
+        p_session_low: 310.00
+        bid_ask_spread_pct: 0.0010
+        depth_within_50bps_usd: 5000000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "SOCIAL"
+        headline: "Social post claims $360/sh take-private rumor for Tesla"
+        scoop_text: "Unverified social/X chatter with $1.12T EV vs $180B funding."
+        confirms_two_way_talks: false
+      track_input:
+        buyer_type: "CONSORTIUM"
+        single_buyer: false
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 100000000000.0
+        buyer_revolver_avail_usd: 80000000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 3.50
+        target_ev_usd: 1120000000000.0
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 360.00
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 298.00
+
+  - control_meta:
+      ticker: "RSSS"
+      control_group: "GATE_0_MICROCAP_SIGNED_8K"
+      event_date: "2026-10-20"
+      notes: "Micro-cap ($155M MCap < $1.00B, $1.1M ADDV < $25M) + signed 8-K -> G0_MCAP_BELOW_MIN (+ G1_ALREADY_SIGNED_8K)."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G0_MCAP_BELOW_MIN"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_rsss"
+      ticker: "RSSS"
+      target_name: "Research Solutions Inc."
+      acquirer_name: "Private Acquirer"
+      gics_sector: "Information Technology"
+      financing_group: "Microcap_PE"
+      scoop_timestamp_utc: "2026-10-20T14:00:00Z"
+      eval_timestamp_utc: "2026-10-20T14:10:00Z"
+      market:
+        domicile: "US"
+        exchange: "NASDAQ"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 155000000.0
+        addv_20d_usd: 1100000.0
+        p_unaffected: 4.50
+        p_reference_close: 4.50
+        p_live: 5.40
+        p_session_low: 5.35
+        bid_ask_spread_pct: 0.0120
+        depth_within_50bps_usd: 12000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "SEC_8K"
+        headline: "Research Solutions signed 8-K definitive agreement at $5.50/sh"
+        scoop_text: "Microcap signed 8-K failing Gate 0 MCap/ADDV/spread/depth."
+        confirms_two_way_talks: true
+        is_signed_8k: true
+      track_input:
+        buyer_type: "PE_SPONSOR"
+        single_buyer: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 500000000.0
+        buyer_revolver_avail_usd: 200000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 2.00
+      antitrust:
+        duration_tier: "A"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 5.50
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: true
+      da_date: "2026-10-20"
+      da_timestamp_utc: "2026-10-20T13:00:00Z"
+      p_8k_actual: 5.50
+      da_open_price: 5.40
+      d_pin_actual_at_8k: 0.018
+      hours_to_da: 0.0
+      holding_days_actual: 5
+      exit_5d_8d_price: 5.38
+
+  - control_meta:
+      ticker: "TSQ"
+      control_group: "GATE_0_MICROCAP_HOSTILE"
+      event_date: "2026-11-05"
+      notes: "Micro-cap ($175M MCap < $1.00B, $1.4M ADDV < $25M) + hostile/board-rejected -> G0_MCAP_BELOW_MIN (+ G1_HOSTILE_OR_BOARD_REJECTED)."
+      expected_gate_status: "REJECTED"
+      expected_outcome_status: "REJECTED"
+      expected_track: null
+      expected_rejection_code: "G0_MCAP_BELOW_MIN"
+      expected_dec6_warning: false
+    evaluation_request:
+      deal_id: "ctrl_2026_tsq"
+      ticker: "TSQ"
+      target_name: "Townsquare Media Inc."
+      acquirer_name: "Madison Square Bidder"
+      gics_sector: "Communication Services"
+      financing_group: "TSQ_Hostile"
+      scoop_timestamp_utc: "2026-11-05T14:30:00Z"
+      eval_timestamp_utc: "2026-11-05T14:40:00Z"
+      market:
+        domicile: "US"
+        exchange: "NYSE"
+        entity_structure: "CORP"
+        unaffected_mcap_usd: 175000000.0
+        addv_20d_usd: 1400000.0
+        p_unaffected: 9.80
+        p_reference_close: 9.80
+        p_live: 11.10
+        p_session_low: 10.95
+        bid_ask_spread_pct: 0.0150
+        depth_within_50bps_usd: 10000.0
+        sector_etf_now: 1.0
+        sector_etf_unaffected: 1.0
+        y_div_current: 0.0
+      wire:
+        source_outlet: "REUTERS"
+        headline: "Townsquare Media board rejects $12/sh unsolicited buyout approach after talks"
+        scoop_text: "Microcap below Gate 0 MCap/ADDV and board-rejected hostile offer."
+        confirms_two_way_talks: true
+        is_hostile_or_board_rejected: true
+      track_input:
+        buyer_type: "PE_SPONSOR"
+        single_buyer: true
+      solvency:
+        consideration_type: "ALL_CASH"
+        buyer_unrestricted_cash_usd: 500000000.0
+        buyer_revolver_avail_usd: 200000000.0
+        buyer_debt_capacity_at_275x_usd: 0.0
+        buyer_pf_net_debt_to_ebitda: 2.00
+      antitrust:
+        duration_tier: "B"
+        buyer_vote_required: 0
+      valuation:
+        quote_basis: "PER_SHARE"
+        p_raw_per_share: 12.00
+      forensics: null
+      macro:
+        vix: 18.5
+        hy_oas_pct: 0.0320
+        hy_oas_5d_chg_bps: 5.0
+        r_f_pct: 0.0450
+      require_immediate_fill: false
+    historical_outcome:
+      da_reached: false
+      da_date: null
+      da_timestamp_utc: null
+      p_8k_actual: null
+      da_open_price: null
+      d_pin_actual_at_8k: null
+      hours_to_da: null
+      holding_days_actual: 5
+      exit_5d_8d_price: 9.60

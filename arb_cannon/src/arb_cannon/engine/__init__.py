@@ -1,0 +1,162 @@
+"""Arb Cannon v2.0 deterministic M&A decision engine, closed-form sizing, and lifecycle clocks."""
+
+from __future__ import annotations
+
+from importlib import import_module
+from typing import Any
+
+from arb_cannon.engine.gates import (
+    ConsiderationType,
+    DealEvaluationRequest,
+    DealTrack,
+    DealValuationInput,
+    Dec6AdverseSelectionResult,
+    DurationTier,
+    Gate0MarketInput,
+    Gate1WireInput,
+    Gate2TrackInput,
+    Gate3SolvencyInput,
+    Gate4AntitrustInput,
+    Gate5AForensicsResult,
+    GateEvaluationResult,
+    GateStatus,
+    GateStepResult,
+    MacroContextInput,
+    MisreadFlag,
+    MisreadType,
+    OptionTranche,
+    OutcomeStatus,
+    QuoteBasis,
+    SecForensicsInput,
+    SessionWindowET,
+    classify_et_session,
+    evaluate_deal,
+    evaluate_dec6_guard,
+    evaluate_gate0,
+    evaluate_gate1,
+    evaluate_gate3,
+    evaluate_gate4,
+    evaluate_gate5a_forensics,
+    persist_gate_evaluation,
+)
+from arb_cannon.engine.sizing_and_exits import (
+    ActivePositionRef,
+    ClockState,
+    ConcurrencyCheckResult,
+    MacroStressState,
+    OpenPositionSummary,
+    PAdjResult,
+    PinAndBreakResult,
+    Post8KExitTicket,
+    QuoteType,
+    SizingAndLadderResult,
+    TrackType,
+    TrancheOrderTicket,
+    TypeIVQuoteBasis,
+    VelocityBreakerResult,
+    add_trading_days,
+    build_post_8k_exit_ticket,
+    check_portfolio_concurrency,
+    compute_closed_form_ladders,
+    compute_d_pin,
+    compute_p_adj,
+    compute_pin_and_break,
+    compute_s_arb,
+    compute_spot_implied_p_star,
+    compute_y_div_perm,
+    evaluate_clock_status,
+    evaluate_macro_stress,
+    evaluate_velocity_breaker,
+    extend_clock_for_exclusivity,
+    init_position_clock,
+    is_nyse_trading_day,
+    nyse_holidays_for_year,
+)
+
+_M3_BACKTEST_EXPORTS = frozenset(
+    {
+        "ledger_backtest",
+        "BacktestSummary",
+        "ControlUniverseScorecard",
+        "run_control_universe_backtest",
+        "seed_control_universe",
+    }
+)
+
+
+def __getattr__(name: str) -> Any:
+    if name in _M3_BACKTEST_EXPORTS:
+        mod = import_module("arb_cannon.engine.ledger_backtest")
+        if name == "ledger_backtest":
+            return mod
+        return getattr(mod, name)
+    raise AttributeError(f"module 'arb_cannon.engine' has no attribute {name!r}")
+
+
+__all__ = [
+    # gates.py
+    "ConsiderationType",
+    "DealEvaluationRequest",
+    "DealTrack",
+    "DealValuationInput",
+    "Dec6AdverseSelectionResult",
+    "DurationTier",
+    "Gate0MarketInput",
+    "Gate1WireInput",
+    "Gate2TrackInput",
+    "Gate3SolvencyInput",
+    "Gate4AntitrustInput",
+    "Gate5AForensicsResult",
+    "GateEvaluationResult",
+    "GateStatus",
+    "GateStepResult",
+    "MacroContextInput",
+    "MisreadFlag",
+    "MisreadType",
+    "OptionTranche",
+    "OutcomeStatus",
+    "QuoteBasis",
+    "SecForensicsInput",
+    "SessionWindowET",
+    "classify_et_session",
+    "evaluate_deal",
+    "evaluate_dec6_guard",
+    "evaluate_gate0",
+    "evaluate_gate1",
+    "evaluate_gate3",
+    "evaluate_gate4",
+    "evaluate_gate5a_forensics",
+    "persist_gate_evaluation",
+    # sizing_and_exits.py
+    "ActivePositionRef",
+    "ClockState",
+    "ConcurrencyCheckResult",
+    "MacroStressState",
+    "OpenPositionSummary",
+    "PAdjResult",
+    "PinAndBreakResult",
+    "Post8KExitTicket",
+    "QuoteType",
+    "SizingAndLadderResult",
+    "TrackType",
+    "TrancheOrderTicket",
+    "TypeIVQuoteBasis",
+    "VelocityBreakerResult",
+    "add_trading_days",
+    "build_post_8k_exit_ticket",
+    "check_portfolio_concurrency",
+    "compute_closed_form_ladders",
+    "compute_d_pin",
+    "compute_p_adj",
+    "compute_pin_and_break",
+    "compute_s_arb",
+    "compute_spot_implied_p_star",
+    "compute_y_div_perm",
+    "evaluate_clock_status",
+    "evaluate_macro_stress",
+    "evaluate_velocity_breaker",
+    "extend_clock_for_exclusivity",
+    "init_position_clock",
+    "is_nyse_trading_day",
+    "nyse_holidays_for_year",
+]

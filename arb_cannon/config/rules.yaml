@@ -1,0 +1,225 @@
+# Arb Cannon v2.0 — Locked Rules, Thresholds & Quantitative Parameters
+# Authoritative sources: ORIGINAL_REQUEST.md (R1–R4, Follow-up) & PROJECT.md Interface Contracts
+version: "2.0.0"
+
+compliance:
+  zero_auto_trade: true
+  hitl_only: true
+  blocked_tickers:
+    - "GOOG"
+    - "GOOGL"
+
+sleeve:
+  ira_sleeve_usd: 380000.0
+  idle_carry_ticker: "SGOV"
+  tlh_rate: 0.0
+  c_max_normal_usd: 190000.0
+  c_max_pct_of_sleeve: 0.50
+  c_max_max_pct_clean_nw: 0.05
+  tranche_weights: [0.50, 0.30, 0.20]   # L1 ($95k) / L2 ($57k) / L3 ($38k) normal; ($47.5k/$28.5k/$19k) stress
+  max_concurrent_normal: 2
+  require_distinct_gics_sector: true
+  require_distinct_buyer_financing: true
+
+macro_stress:
+  vix_stress_threshold: 28.0                # Strict > 28.0
+  hy_oas_5d_widening_bps_threshold: 50.0    # Strict > +50 bps over 5 trading days
+  hy_oas_lookback_trading_days: 5
+  c_max_stress_usd: 95000.0
+  max_concurrent_stress: 1
+  delta_d_stress: 0.0150                    # +1.50% added to predicted d_pin
+
+gate0:
+  allowed_domiciles: ["US"]
+  allowed_exchanges: ["NYSE", "NASDAQ"]
+  rejected_structures:
+    - "OTC"
+    - "SPAC"
+    - "CHINA_VIE"
+    - "UK_TAKEOVER_PANEL"
+    - "ASX"
+    - "EURONEXT"
+  min_mcap_usd: 1000000000.0                # >= $1.00B unaffected market cap
+  min_addv_usd: 25000000.0                  # >= $25.0M/day 20-day ADDV
+  max_spread_pct: 0.0060                    # <= 0.60% of mid
+  min_depth_usd: 25000.0                    # >= $25,000 within 50 bps
+  depth_band_bps: 50.0
+  max_collar_chase_pct: 0.20                # SEC Rule 6190 +20% collar limit
+  timezone: "America/New_York"
+  session_windows_et:
+    exits_only_start: "04:00"
+    exits_only_end: "07:00"                 # 04:00–07:00 ET: exits/liquidations ONLY
+    track_2a_2b_buy_start: "07:00"
+    track_2a_2b_buy_end: "20:00"            # 07:00–20:00 ET: Track 2A/2B buys ONLY
+    zero_resting_bids_start: "20:00"
+    zero_resting_bids_end: "04:00"          # 20:00–04:00 ET: 0 unattended resting bids
+    track_2c_pre_sip_start: "20:00"
+    track_2c_pre_sip_end: "21:00"           # 20:00–21:00 ET: pre-SIP Blue Ocean gap
+    track_2c_sip_start: "21:00"
+    track_2c_sip_end: "04:00"               # 21:00–04:00 ET: post-Dec 6 Nasdaq/Arca SIP
+
+gate1:
+  tier1_outlets:
+    - "WSJ"
+    - "BLOOMBERG"
+    - "REUTERS"
+    - "FT"
+    - "CNBC"
+    - "SIX_AD_HOC"
+    - "SEC_8K"
+    - "SEC_13D"
+  blocked_outlets:
+    - "BETAVILLE"
+    - "BENZINGA"
+    - "SOCIAL"
+    - "OPTIONS_FLOW"
+    - "PLAINTIFF_PR"
+  hard_reject_conditions:
+    - "SIGNED_8K"
+    - "HOSTILE"
+    - "BOARD_REJECTED"
+    - "UNILATERAL_ACTIVIST"
+    - "UNANCHORED"
+
+tracks:
+  clocks_td:
+    "2A": 5
+    "2A_EXTENDED": 8
+    "2B": 8
+    "2C": 2
+  track_2a:
+    p_max_star: 0.72
+    clock_td: 5
+    extended_clock_td: 8
+    near_term_phrases:
+      - "advanced talks"
+      - "nearing a deal"
+      - "finalizing terms"
+      - "within days"
+      - "as soon as tomorrow"
+      - "as soon as monday"
+      - "as soon as this week"
+    disqualifying_financing_phrases:
+      - "uncommitted"
+      - "complex lbo"
+      - "lbo debt"
+      - "debt not yet committed"
+      - "syndication pending"
+      - "early-stage"
+      - "exploratory"
+  track_2b:
+    p_max_star: 0.58
+    clock_td: 8
+    override_boilerplate_phrases:
+      - "potentially weeks away"
+      - "evaluating"
+    allowed_strategic_ratings_sp: ["AAA", "AA+", "AA", "AA-", "A+", "A", "A-"]
+    allowed_strategic_ratings_moodys: ["Aaa", "Aa1", "Aa2", "Aa3", "A1", "A2", "A3"]
+    max_d_pin: 0.0300                       # <= 3.00%
+    max_t_exp_yr: 0.45                      # <= 0.45 yr
+    required_buyer_vote: 0                  # 1_buyer_vote == 0
+    max_range_width_pct: 0.2500             # (V_high - V_low) / V_mid <= 25.0%
+    anchor_v_low_weight: 0.75
+    anchor_v_high_weight: 0.25              # V_25 = 0.75 * V_low + 0.25 * V_high
+  track_2c:
+    p_max_star: 0.58
+    clock_td: 2
+    rule_6190_collar_pct: 0.20              # +20% collar
+    min_net_spread_to_p_pin: 0.10           # >= +10.0% net spread to P_pin
+    valid_misread_types: ["NONE", "EV_VS_EQV", "FX_LAG"]
+
+dec6_23_5:
+  sip_cutoff_utc: "2026-12-06T21:00:00Z"
+  et_session_start: "21:00"
+  et_session_end: "04:00"
+  warning_code: "HIGH_HFT_ADVERSE_SELECTION_WARNING"
+  exempt_misread_types: ["EV_VS_EQV", "FX_LAG"]
+
+gate3:
+  require_all_cash_upfront: true
+  allow_cvr_only_biopharma_approved: true
+  cvr_valuation_usd: 0.0
+  solvency_ratio: 1.25                      # >= 1.25 * Target EV
+  max_pf_net_debt_ebitda: 2.75              # 2.75x PF Net Debt / EBITDA
+
+gate4:
+  max_horizontal_share: 0.30                # > 30% horizontal US overlap rejected
+  reject_hash1_vs_hash2_overlap: true
+  reject_active_ftc_doj_litigation: true
+  reject_cfius_risk: true
+  duration_tiers:
+    A: 0.25                                 # DGCL §251(h) HSR-only tender
+    B: 0.45                                 # Standard 1-step proxy / PE
+    C: 0.85                                 # Cross-border multi-jurisdiction / regulated (e.g., ASH)
+
+gate5a:
+  convert_makewhole_buffer_pct: 0.0150      # 1.5% automatic guard
+  convert_debt_mcap_threshold_pct: 0.0500   # Triggers when ConvertibleDebt > 5% of Market Cap & grid unparsed
+  env_lit_after_tax_weight: 0.79            # 0.79 * L_env/lit
+  excluded_cash_categories:
+    - "RestrictedCash"
+    - "SettlementAssets"
+    - "MerchantFloat"
+    - "CustomerCustodialFunds"
+  misread_flag_code: "ACCOUNTING_MISREAD_OPPORTUNITY"
+
+gate5b:
+  type_1_haircut: 0.0050                    # P_raw * (1 - 0.0050)
+  type_2_haircut: 0.0150                    # (EqV / N_dil) * (1 - 0.0150)
+  type_3_base_haircut: 0.0150
+  type_3_leverage_haircut_coeff: 0.0350     # 1 - 0.0150 - 0.0350 * (EV / (EV - ND_strict))
+  type_4_v_low_weight: 0.75
+  type_4_v_high_weight: 0.25                # V_25 = 0.75 * V_low + 0.25 * V_high
+  type_4_leakage_haircut: 0.0150
+  type_4_leverage_haircut_coeff: 0.0350     # Applied when ND_strict > 0
+  s_arb_base: 0.0100                        # 1.00%
+  s_arb_hy_oas_slope: 0.15
+  s_arb_hy_oas_baseline_pct: 0.0300         # 3.0% (decimal 0.0300)
+  s_arb_vix_slope_per_point: 0.0005         # 0.05% per VIX point above 20.0
+  s_arb_vix_baseline: 20.0
+  y_div_perm_multiplier: 0.25               # Configurable down to 0.0
+  d_pin_floor: 0.0125                       # 1.25%
+  d_pin_base_spread: 0.0050                 # 0.50%
+  d_pin_buyer_vote_penalty: 0.0050          # 0.50% * 1_buyer_vote
+
+gate5c:
+  r_f_days_numerator: 7
+  r_f_days_denominator: 365                 # r_f,5d = r_f * 7 / 365
+  l1_pin_cap_multiplier: 0.9475
+  l2_pin_multiplier: 0.9350                 # L2 = L1_final * (0.9350 / 0.9475)
+  l3_pin_multiplier: 0.9200                 # L3 = L1_final * (0.9200 / 0.9475)
+
+lifecycle:
+  velocity_breaker_seconds: 120             # < 120s L1+L2 fill pauses L3
+  post_8k_exit_hours: 48
+  post_8k_half1_weight: 0.50
+  post_8k_half2_weight: 0.50
+  post_8k_half2_tighten_bps: 35.0           # +35 bps (0.0035)
+  mandatory_walkdown_time_et: "15:50"       # 3:50 PM ET on T_8K + 1
+  mandatory_walkdown_td_offset: 1
+
+collectors:
+  zero_paid_api_keys: true
+  sec_max_req_per_sec: 8.0
+  sec_default_user_agent: "ArbCannonMonitor arb_research@example.com"
+  sec_submissions_url: "https://data.sec.gov/submissions"
+  sec_companyfacts_url: "https://data.sec.gov/api/xbrl/companyfacts"
+  sec_efts_search_url: "https://efts.sec.gov/LATEST/search-index"
+  sec_company_tickers_url: "https://www.sec.gov/files/company_tickers.json"
+  fred_csv_url: "https://fred.stlouisfed.org/graph/fredgraph.csv"
+  fred_hy_oas_series: "BAMLH0A0HYM2"
+  fred_dtb3_series: "DTB3"
+  fred_dff_series: "DFF"
+  yfinance_addv_days: 20
+  yfinance_vix_symbol: "^VIX"
+  rss_feeds:
+    globenewswire: "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Mergers%20and%20Acquisitions"
+    prnewswire: "https://www.prnewswire.com/rss/financial-services-latest-news/mergers-and-acquisitions-list.rss"
+    sec_8k: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&company=&dateb=&owner=include&start=0&count=40&output=atom"
+  http_timeout_seconds: 15.0
+  max_retries: 3
+  backoff_base_seconds: 0.5
+  force_ipv4: true
+  cache_ttl_sec_seconds: 3600
+  cache_ttl_macro_seconds: 1800
+  cache_ttl_8k_seconds: 300
